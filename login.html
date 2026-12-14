@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HallBite</title>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Mess Menu</a>
+        <a href="food-o-meter.html">Food-O-Meter</a>
+        <a href="community.html">Community &amp; Feedback</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <h1>Login to HallBite</h1>
+
+    <form>
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" placeholder="you@kgpian.iitkgp.ac.in" required>
+
+        <br><br>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" minlength="6" required>
+
+        <br><br>
+        <label for="role">Login as:</label>
+        <select id="role">
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Login</button>
+    </form>
+
+    <p>New student? <a href="#">Register here</a></p>
+</body>
+
+</html>

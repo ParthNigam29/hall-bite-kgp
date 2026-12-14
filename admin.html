@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - HallBite</title>
+</head>
+
+<body>
+    <h1>Admin Dashboard</h1>
+
+    <section>
+        <h2>Statistics</h2>
+        <ul>
+            <li>Total dishes: 24</li>
+            <li>Average rating: 3.8</li>
+            <li>Total feedback: 12 (Pending: 5, Resolved: 7)</li>
+            <li>Most popular dish: Paneer Butter Masala</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Menu Management</h2>
+        <form>
+            <label for="dishName">Dish name:</label>
+            <input type="text" id="dishName" required>
+
+            <label for="mealType">Meal:</label>
+            <select id="mealType">
+                <option>Breakfast</option>
+                <option>Lunch</option>
+                <option>Snacks</option>
+                <option>Dinner</option>
+            </select>
+
+            <label for="foodType">Type:</label>
+            <select id="foodType">
+                <option>Vegetarian</option>
+                <option>Non-Vegetarian</option>
+                <option>Dessert</option>
+            </select>
+
+            <br>
+            <label for="dishDesc">Description:</label><br>
+            <textarea id="dishDesc" rows="3" cols="40"></textarea>
+
+            <br>
+            <input type="checkbox" id="special">
+            <label for="special">Mark as Special</label>
+
+            <br>
+            <button type="submit">Add Dish</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Feedback Management</h2>
+        <p>Tables need cleaning (Hygiene)</p>
+        <select>
+            <option>Pending</option>
+            <option>Reviewed</option>
+            <option>Resolved</option>
+        </select>
+    </section>
+
+    <section>
+        <h2>Poll Management</h2>
+        <form>
+            <label for="question">Poll question:</label>
+            <input type="text" id="question">
+            <button type="submit">Create Poll</button>
+        </form>
+    </section>
+</body>
+
+</html>

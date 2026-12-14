@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community & Feedback - HallBite</title>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Mess Menu</a>
+        <a href="food-o-meter.html">Food-O-Meter</a>
+        <a href="community.html">Community &amp; Feedback</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <h1>Community &amp; Feedback</h1>
+
+    <section>
+        <h2>The Great Mess Poll</h2>
+        <p>Which dessert should we have on Sunday?</p>
+        <form>
+            <input type="radio" id="opt1" name="poll" value="Gulab Jamun">
+            <label for="opt1">Gulab Jamun</label><br>
+
+            <input type="radio" id="opt2" name="poll" value="Ice Cream">
+            <label for="opt2">Ice Cream</label><br>
+
+            <input type="radio" id="opt3" name="poll" value="Rasgulla">
+            <label for="opt3">Rasgulla</label><br>
+
+            <button type="submit">Vote</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Poll Results</h2>
+        <p>Gulab Jamun: 45%</p>
+        <progress value="45" max="100"></progress>
+        <p>Ice Cream: 35%</p>
+        <progress value="35" max="100"></progress>
+        <p>Rasgulla: 20%</p>
+        <progress value="20" max="100"></progress>
+    </section>
+
+    <section>
+        <h2>Anonymous Feedback Corner</h2>
+        <form>
+            <label for="category">Category:</label>
+            <select id="category">
+                <option>Food Quality</option>
+                <option>Variety</option>
+                <option>Hygiene</option>
+                <option>Other</option>
+            </select>
+
+            <br>
+            <label for="message">Your feedback:</label><br>
+            <textarea id="message" rows="4" cols="40" required></textarea>
+
+            <br>
+            <input type="checkbox" id="anon" checked>
+            <label for="anon">Submit anonymously</label>
+
+            <br>
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Feedback Board</h2>
+        <ul>
+            <li>Please add more variety in breakfast - Pending</li>
+            <li>Tables need cleaning - Resolved</li>
+        </ul>
+    </section>
+</body>
+
+</html>
