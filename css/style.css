@@ -1,0 +1,35 @@
+:root {
+  --bg: #fff8f0;
+  --text: #2b2b2b;
+  --primary: #e85d04;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0 20px 20px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  background: var(--primary);
+  padding: 15px 20px;
+  margin: 0 -20px 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
