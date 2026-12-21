@@ -1,3 +1,16 @@
+// ---------- Supabase ----------
+const SUPABASE_URL = "https://xprsjhxabngaswgsbozp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_O8g5i7nvWxeHGFr6ydHXGQ_qNjtQlA4";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function loadMenu() {
+  const { data, error } = await db.from("dishes").select("*").order("id");
+  if (error) {
+    console.error("Could not load menu:", error.message);
+    return getData("menu", defaultMenu);      // fall back to the old data
+  }
+  return data;
+}
 // Each dish is an object; the menu is an array of them
 const defaultMenu = [
   { name: "Aloo Paratha", day: "Mon", meal: "Breakfast", type: "Vegetarian" },
@@ -11,7 +24,7 @@ const defaultMenu = [
   { name: "Gulab Jamun", day: "Sun", meal: "Dinner", type: "Dessert" },
   { name: "Poha", day: "Tue", meal: "Breakfast", type: "Vegetarian" }
 ];
-let menu = getData("menu", defaultMenu);   // load from localStorage or use default
+  let menu = await loadMenu();   // load from Supabase or use default
 // Older dishes have no id yet; give each one so we can edit and delete it
 menu.forEach((d, i) => { if (!d.id) d.id = i + 1; });
 
