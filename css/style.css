@@ -13,7 +13,7 @@
 
 body {
   margin: 0 auto;
-  font-family: Arial, sans-serif;
+  font-family: "Poppins", system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   padding: 0 20px 30px;
@@ -205,6 +205,169 @@ progress {
 .theme-toggle {
   margin-left: auto;
   background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- UI polish ---------- */
+body {
+  line-height: 1.5;
+}
+
+section h2 {
+  margin-top: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Nav */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  align-items: center;
+  gap: 6px;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+nav a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+}
+
+nav a.active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+nav .brand {
+  font-size: 1.15rem;
+  margin-right: 10px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--primary), #ffb347);
+  color: #fff;
+  border-radius: 16px;
+  padding: 36px 28px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  color: #fff;
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.hero p {
+  margin: 0 0 18px;
+  font-size: 1.1rem;
+}
+
+.btn {
+  display: inline-block;
+  background: #fff;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  transition: transform 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Dish cards */
+.dish-card {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.dish-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.dish-card h3 {
+  margin: 4px 0;
+  font-size: 1.05rem;
+}
+
+.dish-emoji {
+  font-size: 2.6rem;
+  text-align: center;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 14px 0;
+  margin-bottom: 8px;
+}
+
+.diet {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 4px 0;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.dot.veg {
+  color: #2e8b57;
+}
+
+.dot.nonveg {
+  color: #c62828;
+}
+
+.dot.dessert {
+  color: #d98e04;
+}
+
+/* Interaction details */
+button {
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+progress {
+  accent-color: var(--primary);
 }
 
 /* Mobile */

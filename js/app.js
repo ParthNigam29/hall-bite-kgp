@@ -18,15 +18,22 @@ menu.forEach((d, i) => { if (!d.id) d.id = i + 1; });
 const meals = ["Breakfast", "Lunch", "Snacks", "Dinner"];
 let selectedDay = "Mon";
 
+const foodEmoji = { "Vegetarian": "🥗", "Non-Vegetarian": "🍗", "Dessert": "🍮" };
+const dotClass = { "Vegetarian": "veg", "Non-Vegetarian": "nonveg", "Dessert": "dessert" };
+
 function cardHTML(d, showWhere) {
+  const visual = d.image
+    ? `<img src="${escapeHTML(d.image)}" alt="${escapeHTML(d.name)}">`
+    : `<div class="dish-emoji">${foodEmoji[d.type] || "🍽️"}</div>`;
+
   return `
     <div class="dish-card">
-      ${d.image ? `<img src="${escapeHTML(d.image)}" alt="${escapeHTML(d.name)}">` : ""}
+      ${visual}
       <h3>${escapeHTML(d.name)}</h3>
-      <p>${d.type}</p>
+      <p class="diet"><span class="dot ${dotClass[d.type] || ""}"></span>${d.type}</p>
       ${d.description ? `<p><small>${escapeHTML(d.description)}</small></p>` : ""}
-      ${showWhere ? `<p>${d.day} · ${d.meal}</p>` : ""}
-      ${d.special ? '<span class="badge">Special</span>' : ""}
+      ${showWhere ? `<p class="diet">${d.day} · ${d.meal}</p>` : ""}
+      ${d.special ? '<span class="badge">⭐ Special</span>' : ""}
     </div>`;
 }
 
@@ -63,8 +70,8 @@ function renderMenu() {
       (!typeFilter || d.type === typeFilter)
     );
     container.innerHTML += `<section><h2>${meal}</h2>${dishes.length
-        ? `<div class="dish-grid">${dishes.map(d => cardHTML(d, false)).join("")}</div>`
-        : "<p>Nothing listed.</p>"
+      ? `<div class="dish-grid">${dishes.map(d => cardHTML(d, false)).join("")}</div>`
+      : "<p>Nothing listed.</p>"
       }</section>`;
   });
 }
@@ -597,6 +604,20 @@ if (pollForm) {
 }
 
 renderAdminPolls();
+// ---------- Nav polish ----------
+const navEl = document.querySelector("nav");
+if (navEl) {
+  const here = location.pathname.split("/").pop() || "index.html";
+  navEl.querySelectorAll("a").forEach(a => {
+    if (a.getAttribute("href") === here) a.classList.add("active");
+  });
+
+  const brand = document.createElement("a");
+  brand.href = "index.html";
+  brand.className = "brand";
+  brand.textContent = "🍽️ HallBite";
+  navEl.prepend(brand);
+}
 // ---------- Dark mode ----------
 let theme = localStorage.getItem("theme") || "light";
 document.documentElement.setAttribute("data-theme", theme);
