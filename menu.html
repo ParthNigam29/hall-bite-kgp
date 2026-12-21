@@ -19,49 +19,36 @@
 
     <h1>Mess Menu</h1>
 
-    <input type="text" placeholder="Search for a dish...">
+    <input type="text" id="search" placeholder="Search for a dish...">
 
-    <div>
-        <button>Mon</button>
-        <button>Tue</button>
-        <button>Wed</button>
-        <button>Thu</button>
-        <button>Fri</button>
-        <button>Sat</button>
-        <button>Sun</button>
+    <select id="filter-meal">
+        <option value="">All meals</option>
+        <option>Breakfast</option>
+        <option>Lunch</option>
+        <option>Snacks</option>
+        <option>Dinner</option>
+    </select>
+
+    <select id="filter-type">
+        <option value="">All types</option>
+        <option>Vegetarian</option>
+        <option>Non-Vegetarian</option>
+        <option>Dessert</option>
+    </select>
+
+    <div class="day-tabs">
+        <button data-day="Mon">Mon</button>
+        <button data-day="Tue">Tue</button>
+        <button data-day="Wed">Wed</button>
+        <button data-day="Thu">Thu</button>
+        <button data-day="Fri">Fri</button>
+        <button data-day="Sat">Sat</button>
+        <button data-day="Sun">Sun</button>
     </div>
 
-    <section>
-        <h2>Breakfast</h2>
-        <ul>
-            <li>Aloo Paratha</li>
-            <li>Curd</li>
-        </ul>
-    </section>
+    <div id="menu-container"></div>
 
-    <section>
-        <h2>Lunch</h2>
-        <ul>
-            <li>Dal</li>
-            <li>Rice</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>Snacks</h2>
-        <ul>
-            <li>Samosa</li>
-            <li>Tea</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>Dinner</h2>
-        <ul>
-            <li>Paneer Butter Masala</li>
-            <li>Roti</li>
-        </ul>
-    </section>
+    <script src="js/app.js"></script>
 </body>
 
 </html>

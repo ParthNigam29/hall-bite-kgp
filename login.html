@@ -16,9 +16,10 @@
         <a href="community.html">Community &amp; Feedback</a>
         <a href="login.html">Login</a>
     </nav>
+    
     <h1>Login to HallBite</h1>
 
-    <form>
+    <form id="login-form">
         <label for="email">Email:</label><br>
         <input type="email" id="email" placeholder="you@kgpian.iitkgp.ac.in" required>
 
@@ -35,9 +36,12 @@
 
         <br><br>
         <button type="submit">Login</button>
+        <button type="button" id="Register-btn">Register as Student</button>
     </form>
 
-    <p>New student? <a href="#">Register here</a></p>
+    <p id="login-msg"></p>
+
+    <script src="js/app.js"></script>
 </body>
 
 </html>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Community & Feedback - HallBite</title>
+    <title>Community &amp; Feedback - HallBite</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -20,34 +20,12 @@
 
     <section>
         <h2>The Great Mess Poll</h2>
-        <p>Which dessert should we have on Sunday?</p>
-        <form>
-            <input type="radio" id="opt1" name="poll" value="Gulab Jamun">
-            <label for="opt1">Gulab Jamun</label><br>
-
-            <input type="radio" id="opt2" name="poll" value="Ice Cream">
-            <label for="opt2">Ice Cream</label><br>
-
-            <input type="radio" id="opt3" name="poll" value="Rasgulla">
-            <label for="opt3">Rasgulla</label><br>
-
-            <button type="submit">Vote</button>
-        </form>
-    </section>
-
-    <section>
-        <h2>Poll Results</h2>
-        <p>Gulab Jamun: 45%</p>
-        <progress value="45" max="100"></progress>
-        <p>Ice Cream: 35%</p>
-        <progress value="35" max="100"></progress>
-        <p>Rasgulla: 20%</p>
-        <progress value="20" max="100"></progress>
+        <div id="poll-container"></div>
     </section>
 
     <section>
         <h2>Anonymous Feedback Corner</h2>
-        <form>
+        <form id="feedback-form">
             <label for="category">Category:</label>
             <select id="category">
                 <option>Food Quality</option>
@@ -71,11 +49,10 @@
 
     <section>
         <h2>Feedback Board</h2>
-        <ul>
-            <li>Please add more variety in breakfast - Pending</li>
-            <li>Tables need cleaning - Resolved</li>
-        </ul>
+        <ul id="feedback-board"></ul>
     </section>
+
+    <script src="js/app.js"></script>
 </body>
 
 </html>
