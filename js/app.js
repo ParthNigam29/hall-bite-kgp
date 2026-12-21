@@ -31,15 +31,22 @@ menu.forEach((d, i) => { if (!d.id) d.id = i + 1; });
 const meals = ["Breakfast", "Lunch", "Snacks", "Dinner"];
 let selectedDay = "Mon";
 
+const foodEmoji = { "Vegetarian": "🥗", "Non-Vegetarian": "🍗", "Dessert": "🍮" };
+const dotClass = { "Vegetarian": "veg", "Non-Vegetarian": "nonveg", "Dessert": "dessert" };
+
 function cardHTML(d, showWhere) {
+  const visual = d.image
+    ? `<img src="${escapeHTML(d.image)}" alt="${escapeHTML(d.name)}">`
+    : `<div class="dish-emoji">${foodEmoji[d.type] || "🍽️"}</div>`;
+
   return `
     <div class="dish-card">
-      ${d.image ? `<img src="${escapeHTML(d.image)}" alt="${escapeHTML(d.name)}">` : ""}
+      ${visual}
       <h3>${escapeHTML(d.name)}</h3>
-      <p>${d.type}</p>
+      <p class="diet"><span class="dot ${dotClass[d.type] || ""}"></span>${d.type}</p>
       ${d.description ? `<p><small>${escapeHTML(d.description)}</small></p>` : ""}
-      ${showWhere ? `<p>${d.day} · ${d.meal}</p>` : ""}
-      ${d.special ? '<span class="badge">Special</span>' : ""}
+      ${showWhere ? `<p class="diet">${d.day} · ${d.meal}</p>` : ""}
+      ${d.special ? '<span class="badge">⭐ Special</span>' : ""}
     </div>`;
 }
 
@@ -76,8 +83,8 @@ function renderMenu() {
       (!typeFilter || d.type === typeFilter)
     );
     container.innerHTML += `<section><h2>${meal}</h2>${dishes.length
-        ? `<div class="dish-grid">${dishes.map(d => cardHTML(d, false)).join("")}</div>`
-        : "<p>Nothing listed.</p>"
+      ? `<div class="dish-grid">${dishes.map(d => cardHTML(d, false)).join("")}</div>`
+      : "<p>Nothing listed.</p>"
       }</section>`;
   });
 }
@@ -115,6 +122,30 @@ function getAverages() {
     return { name, count: mine.length, avg: mine.length ? total / mine.length : 0 };
   });
 }
+// Read-only stars, filled to match an average (e.g. 3.6 fills 72%)
+function starsHTML(avg) {
+  const pct = Math.round((avg / 5) * 100);
+  return `<span class="stars-static" style="--pct:${pct}%" aria-label="${avg.toFixed(1)} out of 5">★★★★★</span>`;
+}
+
+// Clickable stars: returns functions to read and reset the choice
+function setupStarInput(box) {
+  let chosen = 0;
+  box.innerHTML = [1, 2, 3, 4, 5].map(n =>
+    `<button type="button" data-value="${n}" aria-label="${n} star${n > 1 ? "s" : ""}">★</button>`
+  ).join("");
+
+  const stars = [...box.querySelectorAll("button")];
+  const paint = upTo => stars.forEach((s, i) => s.classList.toggle("on", i < upTo));
+
+  stars.forEach((s, i) => {
+    s.addEventListener("mouseenter", () => paint(i + 1));      // preview on hover
+    s.addEventListener("click", () => { chosen = i + 1; paint(chosen); });
+  });
+  box.addEventListener("mouseleave", () => paint(chosen));     // back to the real choice
+
+  return { get: () => chosen, reset: () => { chosen = 0; paint(0); } };
+}
 
 function renderRatings() {
   const list = document.getElementById("dish-ratings");
@@ -124,32 +155,41 @@ function renderRatings() {
     .filter(d => d.count > 0)
     .sort((a, b) => b.avg - a.avg);
 
-  document.getElementById("top-dish").textContent = rated.length
-    ? `${rated[0].name} - ${rated[0].avg.toFixed(1)} stars`
+  document.getElementById("top-dish").innerHTML = rated.length
+    ? `${escapeHTML(rated[0].name)} ${starsHTML(rated[0].avg)} <strong>${rated[0].avg.toFixed(1)}</strong>`
     : "No ratings yet";
 
   list.innerHTML = rated.map((d, i) => {
     let tag = "";
     if (i === 0) tag = " 🔥 Popular";
     else if (i === rated.length - 1) tag = " 👎 Least rated";
-    return `<li>${d.name} - ${d.avg.toFixed(1)} ★ (${d.count} ratingss${d.count === 1 ? "" : "s"})${tag}</li>`;
+    return `<li>${escapeHTML(d.name)} ${starsHTML(d.avg)}
+      <strong>${d.avg.toFixed(1)}</strong>
+      (${d.count} rating${d.count === 1 ? "" : "s"})${tag}</li>`;
   }).join("");
 }
 
 const dishSelect = document.getElementById("dish");
 if (dishSelect) {
   [...new Set(menu.map(d => d.name))].forEach(name => {
-    dishSelect.innerHTML += `<option>${name}</option>`;
+    dishSelect.innerHTML += `<option>${escapeHTML(name)}</option>`;
   });
 
+  const starInput = setupStarInput(document.getElementById("star-input"));
+  const msg = document.getElementById("rating-msg");
+
   document.getElementById("rating-form").addEventListener("submit", e => {
-    e.preventDefault();                      // stop the page reloading
+    e.preventDefault();
+    if (!starInput.get()) {
+      msg.textContent = "Please pick a star rating first.";
+      return;
+    }
     const ratings = getData("ratings", []);
-    ratings.push({
-      dish: dishSelect.value,
-      stars: Number(document.getElementById("rating").value)
-    });
+    ratings.push({ dish: dishSelect.value, stars: starInput.get() });
     saveData("ratings", ratings);
+
+    msg.textContent = `Thanks! You rated ${dishSelect.value} ${starInput.get()} ★`;
+    starInput.reset();
     renderRatings();
   });
 
@@ -367,7 +407,7 @@ function renderHome() {
     .sort((a, b) => b.avg - a.avg)
     .slice(0, 3);
   document.getElementById("top-dishes").innerHTML = top.length
-    ? top.map(d => `<li>${d.name} - ${d.avg.toFixed(1)} ★</li>`).join("")
+    ? top.map(d => `<li>${escapeHTML(d.name)} ${starsHTML(d.avg)} ${d.avg.toFixed(1)}</li>`).join("")
     : "<li>No ratings yet.</li>";
 
   const polls = getPolls();
@@ -610,6 +650,20 @@ if (pollForm) {
 }
 
 renderAdminPolls();
+// ---------- Nav polish ----------
+const navEl = document.querySelector("nav");
+if (navEl) {
+  const here = location.pathname.split("/").pop() || "index.html";
+  navEl.querySelectorAll("a").forEach(a => {
+    if (a.getAttribute("href") === here) a.classList.add("active");
+  });
+
+  const brand = document.createElement("a");
+  brand.href = "index.html";
+  brand.className = "brand";
+  brand.textContent = "🍽️ HallBite";
+  navEl.prepend(brand);
+}
 // ---------- Dark mode ----------
 let theme = localStorage.getItem("theme") || "light";
 document.documentElement.setAttribute("data-theme", theme);
