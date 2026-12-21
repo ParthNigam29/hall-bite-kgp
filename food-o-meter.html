@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
 </head>
 
 <body>
@@ -19,6 +21,7 @@
         <a href="community.html">Community &amp; Feedback</a>
         <a href="login.html">Login</a>
     </nav>
+
     <h1>KGP Food-O-Meter</h1>
 
     <section>
@@ -32,14 +35,10 @@
             <label for="dish">Dish:</label>
             <select id="dish"></select>
 
-            <label for="rating">Rating:</label>
-            <select id="rating">
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-            </select>
+            <br>
+            <span>Rating:</span>
+            <div id="star-input" class="star-input"></div>
+            <p id="rating-msg"></p>
 
             <button type="submit">Submit Rating</button>
         </form>

@@ -370,6 +370,49 @@ progress {
   accent-color: var(--primary);
 }
 
+/* ---------- Star ratings ---------- */
+.star-input {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.star-input button {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  font-size: 2rem;
+  line-height: 1;
+  color: #c9c9c9;
+  opacity: 1;
+}
+
+.star-input button.on {
+  color: #f5a623;
+}
+
+.star-input button:hover {
+  transform: scale(1.2);
+}
+
+/* Read-only stars: a gradient filled up to --pct, clipped to the star shapes */
+.stars-static {
+  --pct: 0%;
+  display: inline-block;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #f5a623 var(--pct), #c9c9c9 var(--pct));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#rating-msg {
+  min-height: 1.5em;
+  color: var(--muted);
+  margin: 6px 0;
+}
+
 /* Mobile */
 @media (max-width: 600px) {
   body {
