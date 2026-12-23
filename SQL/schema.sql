@@ -82,3 +82,30 @@ $$;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+create function public.is_admin()
+returns boolean
+language sql
+stable
+security definer set search_path = ''
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = (select auth.uid()) and role = 'admin'
+  );
+$$;
+
+grant insert, update, delete on dishes to authenticated;
+
+create policy "Admins can insert dishes"
+  on dishes for insert to authenticated
+  with check (public.is_admin());
+
+create policy "Admins can update dishes"
+  on dishes for update to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+create policy "Admins can delete dishes"
+  on dishes for delete to authenticated
+  using (public.is_admin());

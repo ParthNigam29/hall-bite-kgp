@@ -559,10 +559,11 @@ function renderAdminMenu() {
   });
 
   box.querySelectorAll("[data-del]").forEach(btn => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       if (!confirm("Delete this dish?")) return;
-      menu = menu.filter(x => x.id !== Number(btn.dataset.del));
-      saveData("menu", menu);
+      const { error } = await db.from("dishes").delete().eq("id", Number(btn.dataset.del));
+      if (error) { alert(error.message); return; }
+      menu = await loadMenu();
       renderAdminMenu();
       renderAdminStats();
     });
@@ -570,7 +571,7 @@ function renderAdminMenu() {
 }
 
 if (dishForm) {
-  dishForm.addEventListener("submit", e => {
+  dishForm.addEventListener("submit", async e => {
     e.preventDefault();
     const data = {
       name: document.getElementById("dishName").value.trim(),
@@ -582,16 +583,17 @@ if (dishForm) {
       special: document.getElementById("special").checked
     };
 
+    let error;
     if (editingId) {
-      const i = menu.findIndex(d => d.id === editingId);
-      menu[i] = { ...menu[i], ...data };      // keep the id, overwrite the rest
-      editingId = null;
-      document.getElementById("dish-submit").textContent = "Add Dish";
+      ({ error } = await db.from("dishes").update(data).eq("id", editingId));
     } else {
-      menu.push({ id: Date.now(), ...data });
+      ({ error } = await db.from("dishes").insert(data));
     }
+    if (error) { alert(error.message); return; }
 
-    saveData("menu", menu);
+    editingId = null;
+    document.getElementById("dish-submit").textContent = "Add Dish";
+    menu = await loadMenu();
     dishForm.reset();
     renderAdminMenu();
     renderAdminStats();
