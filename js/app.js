@@ -24,8 +24,29 @@ const defaultMenu = [
   { name: "Gulab Jamun", day: "Sun", meal: "Dinner", type: "Dessert" },
   { name: "Poha", day: "Tue", meal: "Breakfast", type: "Vegetarian" }
 ];
-  let menu = await loadMenu();   // load from Supabase or use default
+let menu = await loadMenu();   // load from Supabase or use default
 // Older dishes have no id yet; give each one so we can edit and delete it
+// ---------- Current user (from Supabase Auth) ----------
+async function loadCurrentUser() {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) return null;
+
+  const { data: profile } = await db
+    .from("profiles")
+    .select("role")
+    .eq("id", session.user.id)
+    .maybeSingle();
+
+  return {
+    id: session.user.id,
+    email: session.user.email,
+    role: profile ? profile.role : "student"
+  };
+}
+
+let currentUser = await loadCurrentUser();
+function getCurrentUser() { return currentUser; }
+
 menu.forEach((d, i) => { if (!d.id) d.id = i + 1; });
 
 const meals = ["Breakfast", "Lunch", "Snacks", "Dinner"];
@@ -195,69 +216,82 @@ if (dishSelect) {
 
   renderRatings();
 }
-// ---------- Users and login ----------
-const defaultUsers = [
-  { email: "student@kgp.com", password: "student123", role: "student" },
-  { email: "admin@kgp.com", password: "admin123", role: "admin" }
-];
 
-function getUsers() { return getData("users", defaultUsers); }
-function getCurrentUser() { return getData("currentUser", null); }
-
+// ---------- Login, register, logout ----------
 const loginForm = document.getElementById("login-form");
 if (loginForm) {
   const msg = document.getElementById("login-msg");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
 
-  loginForm.addEventListener("submit", e => {
+  loginForm.addEventListener("submit", async e => {
     e.preventDefault();
-    const email = document.getElementById("email").value.trim().toLowerCase();
-    const password = document.getElementById("password").value;
-    const role = document.getElementById("role").value;
+    msg.textContent = "Signing in...";
 
-    const user = getUsers().find(u =>
-      u.email === email && u.password === password && u.role === role
-    );
-
-    if (!user) {
-      msg.textContent = "Wrong email, password or role.";
+    const { data, error } = await db.auth.signInWithPassword({
+      email: emailInput.value.trim().toLowerCase(),
+      password: passwordInput.value
+    });
+    if (error) {
+      msg.textContent = error.message;
       return;
     }
-    saveData("currentUser", { email: user.email, role: user.role });
-    location.href = user.role === "admin" ? "admin.html" : "index.html";
+
+    const { data: profile } = await db
+      .from("profiles")
+      .select("role")
+      .eq("id", data.user.id)
+      .maybeSingle();
+
+    location.href = profile && profile.role === "admin" ? "admin.html" : "index.html";
   });
 
-  document.getElementById("register-btn").addEventListener("click", () => {
-    if (!loginForm.reportValidity()) return;     // runs the required/minlength checks
-    const email = document.getElementById("email").value.trim().toLowerCase();
-    const password = document.getElementById("password").value;
-    const users = getUsers();
+  const registerBtn = document.getElementById("register-btn");
+  if (registerBtn) registerBtn.addEventListener("click", async () => {
+    if (!loginForm.reportValidity()) return;
+    msg.textContent = "Creating account...";
 
-    if (users.some(u => u.email === email)) {
-      msg.textContent = "That email is already registered.";
+    const { data, error } = await db.auth.signUp({
+      email: emailInput.value.trim().toLowerCase(),
+      password: passwordInput.value
+    });
+    if (error) {
+      msg.textContent = error.message;
       return;
     }
-    users.push({ email, password, role: "student" });   // register is always student
-    saveData("users", users);
-    msg.textContent = "Registered! Now click Login.";
+
+    if (data.session) {
+      location.href = "index.html";           // confirmation is off: already logged in
+    } else {
+      msg.textContent = "Check your email to confirm your account, then log in.";
+    }
   });
 }
 
 // Nav: turn "Login" into "Logout" when someone is signed in
 const loginLink = document.querySelector('nav a[href="login.html"]');
-if (loginLink && getCurrentUser()) {
+if (loginLink && currentUser) {
   loginLink.textContent = "Logout";
   loginLink.href = "#";
-  loginLink.addEventListener("click", e => {
+  loginLink.addEventListener("click", async e => {
     e.preventDefault();
-    localStorage.removeItem("currentUser");
+    await db.auth.signOut();
+    location.href = "login.html";
+  });
+}
+
+// Admin page logout button
+const logoutBtn = document.getElementById("logout-btn");
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", async () => {
+    await db.auth.signOut();
     location.href = "login.html";
   });
 }
 
 // Admin page guard
 if (document.body.dataset.page === "admin") {
-  const user = getCurrentUser();
-  if (!user || user.role !== "admin") location.href = "login.html";
+  if (!currentUser || currentUser.role !== "admin") location.href = "login.html";
 }
 // ---------- Polls ----------
 const defaultPolls = [
@@ -487,13 +521,7 @@ function renderAdminFeedback() {
   });
 }
 
-const logoutBtn = document.getElementById("logout-btn");
-if (logoutBtn) {
-  logoutBtn.addEventListener("click", () => {
-    localStorage.removeItem("currentUser");
-    location.href = "login.html";
-  });
-}
+
 
 renderAdminStats();
 renderAdminFeedback();
